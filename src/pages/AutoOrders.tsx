@@ -98,7 +98,39 @@ export default function AutoOrders() {
           </form>
         )}
       </Modal>
-
+{/* 4. نافذة الإضافة المجمعة */}
+<Modal isOpen={isBatchAddOpen} onClose={() => setIsBatchAddOpen(false)} title={t('table.batchAdd')}>
+  <div className="space-y-4">
+    <div className="overflow-x-auto border rounded">
+      <table className="w-full text-sm text-left">
+        <thead className="bg-gray-50 border-b">
+          <tr>
+            <th className="px-3 py-2">{t('table.merchant')}</th>
+            <th className="px-3 py-2">{t('table.user')}</th>
+            <th className="px-3 py-2">{t('table.selectProduct')}</th>
+            <th className="px-3 py-2">{t('table.qty')}</th>
+            <th className="px-3 py-2">{t('table.startTime')}</th>
+            <th className="px-3 py-2">{t('table.action')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {batchOrders.map((row, index) => (
+            <tr key={index} className="border-b">
+              <td className="p-2"><select className="border rounded p-1 w-full" value={row.merchant} onChange={(e) => handleBatchChange(index, 'merchant', e.target.value)}><option value="VELA">VELA</option></select></td>
+              <td className="p-2"><input type="text" className="border rounded p-1 w-full" value={row.user} onChange={(e) => handleBatchChange(index, 'user', e.target.value)} /></td>
+              <td className="p-2"><input type="text" className="border rounded p-1 w-full" value={row.product} onChange={(e) => handleBatchChange(index, 'product', e.target.value)} /></td>
+              <td className="p-2"><input type="number" className="border rounded p-1 w-16" value={row.qty} onChange={(e) => handleBatchChange(index, 'qty', Number(e.target.value))} /></td>
+              <td className="p-2"><input type="date" className="border rounded p-1 w-full" value={row.startTime} onChange={(e) => handleBatchChange(index, 'startTime', e.target.value)} /></td>
+              <td className="p-2 text-center"><button type="button" onClick={() => setBatchOrders(batchOrders.filter((_, i) => i !== index))} className="text-red-500 font-bold">X</button></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <button onClick={() => setBatchOrders([...batchOrders, { merchant: 'VELA', user: '', product: '', qty: 1, startTime: '' }])} className="bg-teal-500 text-white px-4 py-2 rounded text-sm">+ {t('table.addRow')}</button>
+    <div className="flex justify-end pt-4 border-t"><button onClick={handleSaveBatch} className="bg-blue-600 text-white px-8 py-2 rounded">{t('table.confirm')}</button></div>
+  </div>
+</Modal>
       <div className="p-3 md:p-4">
         {showSearch && (
           <div className="bg-gray-50 p-4 mb-4 rounded border shadow-sm">
