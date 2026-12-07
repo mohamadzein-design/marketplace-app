@@ -4,8 +4,11 @@ import Modal from '../components/Modal';
 
 export default function AutoOrders() {
   const { t } = useTranslation();
+  
+  // States
   const [showSearch, setShowSearch] = useState(false);
   const [isListView, setIsListView] = useState(false);
+  const [showColumns, setShowColumns] = useState(false);
   
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   const [isAddOpen, setIsAddOpen] = useState(false);
@@ -16,42 +19,34 @@ export default function AutoOrders() {
   const [editingOrder, setEditingOrder] = useState<any>(null);
 
   const [orders, setOrders] = useState([
-    { id: '176417', merchant: 'VELA', merchantUserId: '90726', user: '洪琛', qty: 1, startTime: '2026-11-28 11:54:37', status: 'Pending', createTime: '2026-11-27 19:33:24', updateTime: '2026-11-27 19:33:24' },
-    { id: '176416', merchant: 'VELA', merchantUserId: '90726', user: '严珊玲', qty: 1, startTime: '2026-11-28 09:06:22', status: 'Pending', createTime: '2026-11-27 19:33:24', updateTime: '2026-11-27 19:33:24' },
+    { id: '176417', merchantId: '90726', merchantUserId: '5251', user: '洪琛', qty: 1, startTime: '2026-11-28 11:54:37', status: 'Status 0', createTime: '2026-11-27 19:33:24', updateTime: '2026-11-27 19:33:24' },
+    { id: '176416', merchantId: '90726', merchantUserId: '5251', user: '严珊玲', qty: 1, startTime: '2026-11-28 09:06:22', status: 'Status 0', createTime: '2026-11-27 19:33:24', updateTime: '2026-11-27 19:33:24' },
+    { id: '176415', merchantId: '90726', merchantUserId: '5251', user: '柯祥蕊', qty: 1, startTime: '2026-11-27 19:32:21', status: 'Status 2', createTime: '2026-11-27 19:33:24', updateTime: '2026-11-27 19:33:24' },
   ]);
 
-  const [newOrder, setNewOrder] = useState({ merchant: 'VELA', user: '', product: '', qty: 1, logistics: '' });
-  const [batchOrders, setBatchOrders] = useState([{ merchant: 'VELA', user: '', product: '', qty: 1, startTime: '' }]);
+  const [newOrder, setNewOrder] = useState({ merchantId: 'VELA', userId: '', qty: 1, status: 'Status 0' });
+  const [batchOrders, setBatchOrders] = useState([{ merchantId: 'VELA', userId: '', qty: 1, startTime: '' }]);
 
+  // Pagination State
+  const [currentPage, setCurrentPage] = useState(1);
+  const rowsPerPage = 10;
+  const indexOfLastRow = currentPage * rowsPerPage;
+  const indexOfFirstRow = indexOfLastRow - rowsPerPage;
+  const currentRows = orders.slice(indexOfFirstRow, indexOfLastRow);
+
+  // Columns State
+  const [visibleCols, setVisibleCols] = useState({
+    id: true, merchantId: true, merchantUserId: true, user: true, qty: true, startTime: true, status: true, createTime: true, updateTime: true
+  });
+
+  const toggleColumn = (col: keyof typeof visibleCols) => {
+    setVisibleCols(prev => ({ ...prev, [col]: !prev[col] }));
+  };
+
+  // Functions
   const openDetails = (order: any) => {
     setSelectedOrder(order);
     setIsDetailsOpen(true);
-  };
-
-  const handleSaveOrder = (e: React.FormEvent) => {
-    e.preventDefault();
-    const now = new Date().toISOString().replace('T', ' ').substring(0, 19);
-    const orderToAdd = { id: Math.floor(Math.random() * 100000).toString(), merchant: newOrder.merchant, merchantUserId: '00000', user: newOrder.user, qty: newOrder.qty, startTime: now, status: 'Pending', createTime: now, updateTime: now };
-    setOrders([orderToAdd, ...orders]);
-    setIsAddOpen(false);
-    setNewOrder({ merchant: 'VELA', user: '', product: '', qty: 1, logistics: '' });
-  };
-
-  const handleBatchChange = (index: number, field: string, value: string | number) => {
-    const updated = [...batchOrders];
-    updated[index] = { ...updated[index], [field]: value };
-    setBatchOrders(updated);
-  };
-
-  const handleSaveBatch = () => {
-    const now = new Date().toISOString().replace('T', ' ').substring(0, 19);
-    const newOrdersArray = batchOrders.map((b, index) => ({
-      id: (Math.floor(Math.random() * 100000) + index).toString(),
-      merchant: b.merchant, merchantUserId: '00000', user: b.user || 'Unknown', qty: b.qty, startTime: b.startTime || now, status: 'Pending', createTime: now, updateTime: now
-    }));
-    setOrders([...newOrdersArray, ...orders]);
-    setIsBatchAddOpen(false);
-    setBatchOrders([{ merchant: 'VELA', user: '', product: '', qty: 1, startTime: '' }]);
   };
 
   const openEdit = (order: any) => {
@@ -66,79 +61,117 @@ export default function AutoOrders() {
     setIsEditOpen(false);
   };
 
+  const handleSaveOrder = (e: React.FormEvent) => {
+    e.preventDefault();
+    const now = new Date().toISOString().replace('T', ' ').substring(0, 19);
+    const orderToAdd = { id: Math.floor(Math.random() * 100000).toString(), merchantId: newOrder.merchantId, merchantUserId: '00000', user: newOrder.userId, qty: newOrder.qty, startTime: now, status: newOrder.status, createTime: now, updateTime: now };
+    setOrders([orderToAdd, ...orders]);
+    setIsAddOpen(false);
+  };
+
+  const handleBatchChange = (index: number, field: string, value: string | number) => {
+    const updated = [...batchOrders];
+    updated[index] = { ...updated[index], [field]: value };
+    setBatchOrders(updated);
+  };
+
+  const handleSaveBatch = () => {
+    const now = new Date().toISOString().replace('T', ' ').substring(0, 19);
+    const newOrdersArray = batchOrders.map((b, index) => ({
+      id: (Math.floor(Math.random() * 100000) + index).toString(),
+      merchantId: b.merchantId, merchantUserId: '00000', user: b.userId ? b.userId : 'Unknown', qty: b.qty, startTime: b.startTime ? b.startTime : now, status: 'Status 0', createTime: now, updateTime: now
+    }));
+    setOrders([...newOrdersArray, ...orders]);
+    setIsBatchAddOpen(false);
+  };
   return (
     <div className="bg-white rounded-lg shadow-sm border border-gray-200 relative">
+      
+      {/* 1. Details Modal */}
       <Modal isOpen={isDetailsOpen} onClose={() => setIsDetailsOpen(false)} title={t('table.orderDetails')}>
         {selectedOrder && (
           <div className="grid grid-cols-2 gap-4">
              <div className="bg-gray-50 p-3 rounded border"><p className="text-xs text-gray-500">{t('table.id')}</p><p>{selectedOrder.id}</p></div>
-             <div className="bg-gray-50 p-3 rounded border"><p className="text-xs text-gray-500">{t('table.merchant')}</p><p>{selectedOrder.merchant}</p></div>
+             <div className="bg-gray-50 p-3 rounded border"><p className="text-xs text-gray-500">{t('table.merchant')}</p><p>{selectedOrder.merchantId}</p></div>
+             <div className="bg-gray-50 p-3 rounded border"><p className="text-xs text-gray-500">{t('table.user')}</p><p>{selectedOrder.user}</p></div>
           </div>
         )}
       </Modal>
+
+      {/* 2. Add Modal */}
       <Modal isOpen={isAddOpen} onClose={() => setIsAddOpen(false)} title={t('table.addNewOrder')}>
         <form onSubmit={handleSaveOrder} className="space-y-4">
-          <div><label className="block text-sm mb-1 font-medium">{t('table.selectMerchant')}:</label><select className="w-full border p-2 rounded" value={newOrder.merchant} onChange={(e) => setNewOrder({...newOrder, merchant: e.target.value})}><option value="VELA">VELA</option></select></div>
-          <div><label className="block text-sm mb-1 font-medium">{t('table.selectUser')}:</label><input type="text" className="w-full border p-2 rounded" value={newOrder.user} onChange={(e) => setNewOrder({...newOrder, user: e.target.value})} required /></div>
+          <div><label className="block text-sm mb-1 font-medium">{t('table.selectMerchant')}:</label><select className="w-full border p-2 rounded" value={newOrder.merchantId} onChange={(e) => setNewOrder({...newOrder, merchantId: e.target.value})}><option value="VELA">VELA</option></select></div>
+          <div><label className="block text-sm mb-1 font-medium">{t('table.selectUser')}:</label><input type="text" className="w-full border p-2 rounded" value={newOrder.userId} onChange={(e) => setNewOrder({...newOrder, userId: e.target.value})} required /></div>
           <div><label className="block text-sm mb-1 font-medium">{t('table.quantity')}:</label><input type="number" className="w-full border p-2 rounded" value={newOrder.qty} onChange={(e) => setNewOrder({...newOrder, qty: Number(e.target.value)})} /></div>
           <div className="flex justify-end pt-2"><button type="submit" className="bg-blue-600 text-white px-8 py-2 rounded">{t('table.confirm')}</button></div>
         </form>
       </Modal>
 
+      {/* 3. Edit Modal */}
       <Modal isOpen={isEditOpen} onClose={() => setIsEditOpen(false)} title={t('table.editOrder')}>
         {editingOrder && (
           <form onSubmit={handleUpdateOrder} className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div><label className="block text-sm mb-1">{t('table.id')}</label><input type="text" className="w-full border p-2 rounded bg-gray-100" value={editingOrder.id} readOnly /></div>
+              <div><label className="block text-sm mb-1">{t('table.merchantId')}</label><input type="text" className="w-full border p-2 rounded" value={editingOrder.merchantId} onChange={(e) => setEditingOrder({...editingOrder, merchantId: e.target.value})} /></div>
+              <div><label className="block text-sm mb-1">{t('table.merchantUserId')}</label><input type="text" className="w-full border p-2 rounded" value={editingOrder.merchantUserId} onChange={(e) => setEditingOrder({...editingOrder, merchantUserId: e.target.value})} /></div>
               <div><label className="block text-sm mb-1">{t('table.user')}</label><input type="text" className="w-full border p-2 rounded" value={editingOrder.user} onChange={(e) => setEditingOrder({...editingOrder, user: e.target.value})} /></div>
-              <div><label className="block text-sm mb-1">{t('table.merchant')}</label><input type="text" className="w-full border p-2 rounded" value={editingOrder.merchant} onChange={(e) => setEditingOrder({...editingOrder, merchant: e.target.value})} /></div>
               <div><label className="block text-sm mb-1">{t('table.quantity')}</label><input type="number" className="w-full border p-2 rounded" value={editingOrder.qty} onChange={(e) => setEditingOrder({...editingOrder, qty: Number(e.target.value)})} /></div>
+              <div><label className="block text-sm mb-1">{t('table.startTime')}</label><input type="text" className="w-full border p-2 rounded" value={editingOrder.startTime} onChange={(e) => setEditingOrder({...editingOrder, startTime: e.target.value})} /></div>
+              <div><label className="block text-sm mb-1">{t('table.status')}</label><select className="w-full border p-2 rounded" value={editingOrder.status} onChange={(e) => setEditingOrder({...editingOrder, status: e.target.value})}><option value="Status 0">Status 0</option><option value="Status 1">Status 1</option><option value="Status 2">Status 2</option></select></div>
+              <div><label className="block text-sm mb-1">{t('table.createTime')}</label><input type="text" className="w-full border p-2 rounded bg-gray-100" value={editingOrder.createTime} readOnly /></div>
+              <div><label className="block text-sm mb-1">{t('table.updateTime')}</label><input type="text" className="w-full border p-2 rounded bg-gray-100" value={editingOrder.updateTime} readOnly /></div>
             </div>
             <div className="flex justify-end pt-2"><button type="submit" className="bg-blue-600 text-white px-8 py-2 rounded">{t('table.save')}</button></div>
           </form>
         )}
       </Modal>
-{/* 4. نافذة الإضافة المجمعة */}
-<Modal isOpen={isBatchAddOpen} onClose={() => setIsBatchAddOpen(false)} title={t('table.batchAdd')}>
-  <div className="space-y-4">
-    <div className="overflow-x-auto border rounded">
-      <table className="w-full text-sm text-left">
-        <thead className="bg-gray-50 border-b">
-          <tr>
-            <th className="px-3 py-2">{t('table.merchant')}</th>
-            <th className="px-3 py-2">{t('table.user')}</th>
-            <th className="px-3 py-2">{t('table.selectProduct')}</th>
-            <th className="px-3 py-2">{t('table.qty')}</th>
-            <th className="px-3 py-2">{t('table.startTime')}</th>
-            <th className="px-3 py-2">{t('table.action')}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {batchOrders.map((row, index) => (
-            <tr key={index} className="border-b">
-              <td className="p-2"><select className="border rounded p-1 w-full" value={row.merchant} onChange={(e) => handleBatchChange(index, 'merchant', e.target.value)}><option value="VELA">VELA</option></select></td>
-              <td className="p-2"><input type="text" className="border rounded p-1 w-full" value={row.user} onChange={(e) => handleBatchChange(index, 'user', e.target.value)} /></td>
-              <td className="p-2"><input type="text" className="border rounded p-1 w-full" value={row.product} onChange={(e) => handleBatchChange(index, 'product', e.target.value)} /></td>
-              <td className="p-2"><input type="number" className="border rounded p-1 w-16" value={row.qty} onChange={(e) => handleBatchChange(index, 'qty', Number(e.target.value))} /></td>
-              <td className="p-2"><input type="date" className="border rounded p-1 w-full" value={row.startTime} onChange={(e) => handleBatchChange(index, 'startTime', e.target.value)} /></td>
-              <td className="p-2 text-center"><button type="button" onClick={() => setBatchOrders(batchOrders.filter((_, i) => i !== index))} className="text-red-500 font-bold">X</button></td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-    <button onClick={() => setBatchOrders([...batchOrders, { merchant: 'VELA', user: '', product: '', qty: 1, startTime: '' }])} className="bg-teal-500 text-white px-4 py-2 rounded text-sm">+ {t('table.addRow')}</button>
-    <div className="flex justify-end pt-4 border-t"><button onClick={handleSaveBatch} className="bg-blue-600 text-white px-8 py-2 rounded">{t('table.confirm')}</button></div>
-  </div>
-</Modal>
+
+      {/* 4. Batch Add Modal */}
+      <Modal isOpen={isBatchAddOpen} onClose={() => setIsBatchAddOpen(false)} title={t('table.batchAdd')}>
+        <div className="space-y-4">
+          <div className="overflow-x-auto border rounded">
+            <table className="w-full text-sm text-left">
+              <thead className="bg-gray-50 border-b">
+                <tr>
+                  <th className="px-3 py-2">{t('table.merchant')}</th>
+                  <th className="px-3 py-2">{t('table.user')}</th>
+                  <th className="px-3 py-2">{t('table.qty')}</th>
+                  <th className="px-3 py-2">{t('table.startTime')}</th>
+                  <th className="px-3 py-2">{t('table.action')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {batchOrders.map((row, index) => (
+                  <tr key={index} className="border-b">
+                    <td className="p-2"><select className="border rounded p-1 w-full" value={row.merchantId} onChange={(e) => handleBatchChange(index, 'merchantId', e.target.value)}><option value="VELA">VELA</option></select></td>
+                    <td className="p-2"><input type="text" className="border rounded p-1 w-full" value={row.userId} onChange={(e) => handleBatchChange(index, 'userId', e.target.value)} /></td>
+                    <td className="p-2"><input type="number" className="border rounded p-1 w-16" value={row.qty} onChange={(e) => handleBatchChange(index, 'qty', Number(e.target.value))} /></td>
+                    <td className="p-2"><input type="date" className="border rounded p-1 w-full" value={row.startTime} onChange={(e) => handleBatchChange(index, 'startTime', e.target.value)} /></td>
+                    <td className="p-2 text-center"><button type="button" onClick={() => setBatchOrders(batchOrders.filter((_, i) => i !== index))} className="text-red-500 font-bold">X</button></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <button onClick={() => setBatchOrders([...batchOrders, { merchantId: 'VELA', userId: '', qty: 1, startTime: '' }])} className="bg-teal-500 text-white px-4 py-2 rounded text-sm">+ {t('table.addRow')}</button>
+          <div className="flex justify-end pt-4 border-t"><button onClick={handleSaveBatch} className="bg-blue-600 text-white px-8 py-2 rounded">{t('table.confirm')}</button></div>
+        </div>
+      </Modal>
+
+      {/* Main UI */}
       <div className="p-3 md:p-4">
+        
         {showSearch && (
           <div className="bg-gray-50 p-4 mb-4 rounded border shadow-sm">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
                <input type="text" placeholder={t('table.id')} className="border p-2 rounded text-sm w-full" />
                <input type="text" placeholder={t('table.merchant')} className="border p-2 rounded text-sm w-full" />
                <input type="text" placeholder={t('table.user')} className="border p-2 rounded text-sm w-full" />
+               <input type="text" placeholder={t('table.status')} className="border p-2 rounded text-sm w-full" />
             </div>
+            <div className="flex justify-end gap-2"><button className="bg-teal-500 text-white px-4 py-2 rounded text-sm">{t('table.submit')}</button></div>
           </div>
         )}
 
@@ -149,28 +182,45 @@ export default function AutoOrders() {
             <button onClick={() => setIsBatchAddOpen(true)} className="bg-teal-500 text-white px-3 md:px-4 py-2 rounded text-sm">+ {t('table.batchAdd')}</button>
           </div>
           
-          <div className="flex gap-1 md:gap-2 border border-gray-300 rounded p-1 bg-gray-50 text-gray-600">
+          <div className="flex gap-1 md:gap-2 border border-gray-300 rounded p-1 bg-gray-50 text-gray-600 relative">
             <button onClick={() => setIsListView(!isListView)} className={"p-1 rounded " + (isListView ? "bg-blue-100 text-blue-600" : "hover:bg-gray-200")}><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path></svg></button>
-            <button className="p-1 hover:bg-gray-200 rounded"><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg></button>
+            
+            <button onClick={() => setShowColumns(!showColumns)} className="p-1 hover:bg-gray-200 rounded"><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg></button>
+            {showColumns && (
+              <div className="absolute top-10 right-0 bg-white border border-gray-200 shadow-xl rounded p-3 w-48 z-20 flex flex-col gap-2 max-h-60 overflow-y-auto">
+                <p className="text-xs font-bold text-gray-500 mb-1 border-b pb-1">{t('table.columns')}</p>
+                {Object.keys(visibleCols).map((col) => (
+                  <label key={col} className="flex items-center gap-2 text-sm capitalize cursor-pointer">
+                    <input type="checkbox" checked={visibleCols[col as keyof typeof visibleCols]} onChange={() => toggleColumn(col as keyof typeof visibleCols)} className="rounded" />
+                    {t('table.' + col)}
+                  </label>
+                ))}
+              </div>
+            )}
+
             <button className="p-1 hover:bg-gray-200 rounded"><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg></button>
             <button onClick={() => setShowSearch(!showSearch)} className={"p-1 rounded " + (showSearch ? "bg-blue-100 text-blue-600" : "hover:bg-gray-200")}><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
           </div>
         </div>
-
         {isListView ? (
           <div className="space-y-4">
-            {orders.map((order, index) => (
-              <div key={index} className="border border-gray-200 rounded-lg p-4 bg-gray-50 flex flex-col gap-2 text-sm">
-                <div className="flex justify-between items-center border-b pb-2 mb-2">
-                   <div className="font-bold text-gray-800">{t('table.id')}: {order.id}</div>
-                   <div className="flex gap-2">
-                      <button onClick={() => openEdit(order)} className="bg-teal-500 text-white px-3 py-1 rounded text-xs">{t('table.edit')}</button>
-                      <button onClick={() => openDetails(order)} className="bg-blue-500 text-white px-3 py-1 rounded text-xs">{t('table.details')}</button>
-                   </div>
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div><span className="text-gray-500 block text-xs">{t('table.merchant')}</span>{order.merchant}</div>
-                  <div><span className="text-gray-500 block text-xs">{t('table.user')}</span>{order.user}</div>
+            {currentRows.map((order, index) => (
+              <div key={index} className="border border-gray-200 rounded-lg p-4 bg-gray-50 flex flex-col text-sm">
+                
+                {/* عرض القائمة العمودية مطابق للسكرين شوت */}
+                <div className="flex py-1"><span className="w-32 text-gray-500 font-medium">Id</span> <span>{order.id}</span></div>
+                <div className="flex py-1"><span className="w-32 text-gray-500 font-medium">Mer_id</span> <span>{order.merchantId}</span></div>
+                <div className="flex py-1"><span className="w-32 text-gray-500 font-medium">商户的用户ID</span> <span>{order.merchantUserId}</span></div>
+                <div className="flex py-1"><span className="w-32 text-gray-500 font-medium">User_id</span> <span>{order.user}</span></div>
+                <div className="flex py-1"><span className="w-32 text-gray-500 font-medium">Num</span> <span>{order.qty}</span></div>
+                <div className="flex py-1"><span className="w-32 text-gray-500 font-medium">Start_time</span> <span>{order.startTime}</span></div>
+                <div className="flex py-1"><span className="w-32 text-gray-500 font-medium">Status</span> <span>{order.status}</span></div>
+                <div className="flex py-1"><span className="w-32 text-gray-500 font-medium">Createtime</span> <span>{order.createTime}</span></div>
+                <div className="flex py-1"><span className="w-32 text-gray-500 font-medium">Updatetime</span> <span>{order.updateTime}</span></div>
+                
+                <div className="flex gap-2 mt-3 pt-3 border-t border-gray-200">
+                  <button onClick={() => openEdit(order)} className="bg-teal-500 text-white px-3 py-1 rounded text-xs">{t('table.edit')}</button>
+                  <button onClick={() => openDetails(order)} className="bg-blue-500 text-white px-3 py-1 rounded text-xs">{t('table.details')}</button>
                 </div>
               </div>
             ))}
@@ -181,31 +231,31 @@ export default function AutoOrders() {
               <thead className="bg-gray-50 text-gray-700 font-medium border-b border-gray-200">
                 <tr>
                   <th className="px-4 py-3 w-10"><input type="checkbox" /></th>
-                  <th className="px-4 py-3">{t('table.id')}</th>
-                  <th className="px-4 py-3">{t('table.merchant')}</th>
-                  <th className="px-4 py-3">{t('table.merchantUserId')}</th>
-                  <th className="px-4 py-3">{t('table.user')}</th>
-                  <th className="px-4 py-3">{t('table.quantity')}</th>
-                  <th className="px-4 py-3">{t('table.startTime')}</th>
-                  <th className="px-4 py-3">{t('table.status')}</th>
-                  <th className="px-4 py-3">{t('table.createTime')}</th>
-                  <th className="px-4 py-3">{t('table.updateTime')}</th>
+                  {visibleCols.id && <th className="px-4 py-3">{t('table.id')}</th>}
+                  {visibleCols.merchantId && <th className="px-4 py-3">{t('table.merchantId')}</th>}
+                  {visibleCols.merchantUserId && <th className="px-4 py-3">{t('table.merchantUserId')}</th>}
+                  {visibleCols.user && <th className="px-4 py-3">{t('table.user')}</th>}
+                  {visibleCols.qty && <th className="px-4 py-3">{t('table.quantity')}</th>}
+                  {visibleCols.startTime && <th className="px-4 py-3">{t('table.startTime')}</th>}
+                  {visibleCols.status && <th className="px-4 py-3">{t('table.status')}</th>}
+                  {visibleCols.createTime && <th className="px-4 py-3">{t('table.createTime')}</th>}
+                  {visibleCols.updateTime && <th className="px-4 py-3">{t('table.updateTime')}</th>}
                   <th className="px-4 py-3 text-center sticky right-0 bg-gray-50 z-10 shadow-[-4px_0_10px_rgba(0,0,0,0.05)]">{t('table.action')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200">
-                {orders.map((order, index) => (
+                {currentRows.map((order, index) => (
                   <tr key={index} className="hover:bg-gray-50 group">
                     <td className="px-4 py-3"><input type="checkbox" /></td>
-                    <td className="px-4 py-3 font-medium">{order.id}</td>
-                    <td className="px-4 py-3">{order.merchant}</td>
-                    <td className="px-4 py-3">{order.merchantUserId}</td>
-                    <td className="px-4 py-3">{order.user}</td>
-                    <td className="px-4 py-3">{order.qty}</td>
-                    <td className="px-4 py-3 text-xs">{order.startTime}</td>
-                    <td className="px-4 py-3"><span className="text-teal-600 bg-teal-50 px-2 py-1 rounded text-xs">{order.status === 'Pending' ? t('tabs.pending') : t('tabs.completed')}</span></td>
-                    <td className="px-4 py-3 text-xs">{order.createTime}</td>
-                    <td className="px-4 py-3 text-xs">{order.updateTime}</td>
+                    {visibleCols.id && <td className="px-4 py-3 font-medium">{order.id}</td>}
+                    {visibleCols.merchantId && <td className="px-4 py-3">{order.merchantId}</td>}
+                    {visibleCols.merchantUserId && <td className="px-4 py-3">{order.merchantUserId}</td>}
+                    {visibleCols.user && <td className="px-4 py-3">{order.user}</td>}
+                    {visibleCols.qty && <td className="px-4 py-3">{order.qty}</td>}
+                    {visibleCols.startTime && <td className="px-4 py-3 text-xs">{order.startTime}</td>}
+                    {visibleCols.status && <td className="px-4 py-3"><span className="text-teal-600 bg-teal-50 px-2 py-1 rounded text-xs">{order.status}</span></td>}
+                    {visibleCols.createTime && <td className="px-4 py-3 text-xs">{order.createTime}</td>}
+                    {visibleCols.updateTime && <td className="px-4 py-3 text-xs">{order.updateTime}</td>}
                     <td className="px-4 py-3 text-center sticky right-0 bg-white group-hover:bg-gray-50 z-10 shadow-[-4px_0_10px_rgba(0,0,0,0.05)]">
                       <div className="flex justify-center gap-1">
                         <button onClick={() => openEdit(order)} className="bg-teal-500 text-white px-2 py-1 rounded text-xs">{t('table.edit')}</button>
@@ -218,6 +268,22 @@ export default function AutoOrders() {
             </table>
           </div>
         )}
+
+        {/* Pagination */}
+        <div className="flex flex-col md:flex-row justify-between items-center mt-4 text-sm text-gray-600 gap-4">
+          <div>
+            Showing {indexOfFirstRow + 1} to {Math.min(indexOfLastRow, orders.length)} of {orders.length} rows
+          </div>
+          <div className="flex items-center gap-2">
+            <select className="border p-1 rounded bg-white">
+              <option>{rowsPerPage} rows per page</option>
+            </select>
+            <button onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))} disabled={currentPage === 1} className="px-3 py-1 border rounded hover:bg-gray-100 disabled:opacity-50">Previous</button>
+            <button className="px-3 py-1 bg-blue-600 text-white rounded">{currentPage}</button>
+            <button onClick={() => setCurrentPage(prev => prev + 1)} disabled={indexOfLastRow >= orders.length} className="px-3 py-1 border rounded hover:bg-gray-100 disabled:opacity-50">Next</button>
+          </div>
+        </div>
+
       </div>
     </div>
   );

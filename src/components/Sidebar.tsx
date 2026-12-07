@@ -10,7 +10,6 @@ export default function Sidebar({ closeMobileMenu }: { closeMobileMenu: () => vo
 
   return (
     <div className="bg-[#1e1e2d] text-gray-300 h-screen w-64 flex flex-col">
-      {/* إخفاء اللوجو من السايدبار في الموبايل لأنه موجود بالهيدر */}
       <div className="hidden md:flex items-center justify-between p-4 border-b border-gray-700">
         <h1 className="text-xl font-bold text-white tracking-wider">PICKPICK</h1>
       </div>

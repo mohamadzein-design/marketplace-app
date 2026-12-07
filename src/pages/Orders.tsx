@@ -3,8 +3,10 @@ import { useTranslation } from 'react-i18next';
 import Modal from '../components/Modal';
 
 const mockOrders = [
-  { id: '202611282043742452652', merchantId: '5251', merchantName: 'Fashion ista', note: 'urgent', customerName: '庄淑世', customerId: '90711', status: 'pending', price: '411.75', profit: '82.35', cost: '329.40', points: '0.00', createTime: '2026-11-27 19:28:55', isVirtual: false },
-  { id: '202611283011283258254', merchantId: '4688', merchantName: 'The Luxe Gallery', note: '', customerName: '潘达', customerId: '89964', status: 'pending', price: '1037.50', profit: '207.50', cost: '830.00', points: '0.00', createTime: '2026-11-27 19:27:16', isVirtual: false },
+  { id: '202611282043742452652', merchantId: '5251', merchantName: 'Fashion ista', note: 'urgent', customerName: '庄淑世', customerId: '90711', status: 'pending', statusCode: 0, price: '411.75', profit: '82.35', cost: '329.40', points: '0.00', createTime: '2026-11-27 19:28:55', isVirtual: false },
+  { id: '202611283011283258254', merchantId: '4688', merchantName: 'The Luxe Gallery', note: '', customerName: '潘达', customerId: '89964', status: 'pending', statusCode: 1, price: '1037.50', profit: '207.50', cost: '830.00', points: '0.00', createTime: '2026-11-27 19:27:16', isVirtual: false },
+  { id: '2026112827072274475250', merchantId: '5315', merchantName: 'Gaviliafemardbeauty', note: 'gift', customerName: '颜才珍', customerId: '90792', status: 'shipped', statusCode: 2, price: '10356.40', profit: '2071.20', cost: '8285.20', points: '0.00', createTime: '2026-11-27 19:25:56', isVirtual: false },
+  { id: '2026112892423057465697', merchantId: '4688', merchantName: 'The Luxe Gallery', note: '', customerName: '王伟英', customerId: '89964', status: 'shipped', statusCode: 4, price: '900.44', profit: '180.09', cost: '720.35', points: '0.00', createTime: '2026-11-27 19:23:49', isVirtual: false },
 ];
 
 export default function Orders() {
@@ -16,6 +18,9 @@ export default function Orders() {
   const [isListView, setIsListView] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedOrder, setSelectedOrder] = useState<any>(null);
+  const [activeTab, setActiveTab] = useState('All');
+
+  const statusTabs = ['All', 'Status -2', 'Status -1', 'Status 0', 'Status 1', 'Status 2', 'Status 3', 'Status 4'];
 
   const [visibleCols, setVisibleCols] = useState({
     id: true, merchantId: true, merchant: true, note: true, customer: true, customerId: true, status: true, price: true, profit: true, cost: true, points: true, createTime: true, isVirtual: true
@@ -30,21 +35,27 @@ export default function Orders() {
     setIsModalOpen(true);
   };
 
+  const filteredOrders = mockOrders.filter(order => {
+    if (activeTab === 'All') return true;
+    const statusNum = parseInt(activeTab.replace('Status ', ''));
+    return order.statusCode === statusNum;
+  });
+
   return (
     <div className="bg-white rounded-lg shadow-sm border border-gray-200 relative">
       <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} title={t('table.details')}>
         {selectedOrder && (
           <div className="grid grid-cols-2 gap-4">
             <div className="bg-gray-50 p-3 rounded border"><p className="text-xs text-gray-500">{t('table.orderId')}</p><p>{selectedOrder.id}</p></div>
-            <div className="bg-gray-50 p-3 rounded border"><p className="text-xs text-gray-500">{t('table.status')}</p><p>{t('table.' + selectedOrder.status + 'Status')}</p></div>
+            <div className="bg-gray-50 p-3 rounded border"><p className="text-xs text-gray-500">{t('table.status')}</p><p>{selectedOrder.status}</p></div>
           </div>
         )}
       </Modal>
 
       <div className="flex overflow-x-auto border-b border-gray-200 text-sm whitespace-nowrap">
-        {['all', 'refunded', 'cancelled', 'unpaid', 'pending', 'shipped', 'received', 'completed'].map((tab, index) => (
-          <button key={tab} className={"px-4 md:px-6 py-3 " + (index === 0 ? "border-b-2 border-blue-600 text-blue-600 font-medium" : "text-gray-500 hover:text-gray-800")}>
-            {t('tabs.' + tab)}
+        {statusTabs.map((tab) => (
+          <button key={tab} onClick={() => setActiveTab(tab)} className={"px-4 md:px-6 py-3 " + (activeTab === tab ? "border-b-2 border-blue-600 text-blue-600 font-medium" : "text-gray-500 hover:text-gray-800")}>
+            {tab}
           </button>
         ))}
       </div>
@@ -53,7 +64,7 @@ export default function Orders() {
         {showSearch && (
           <div className="bg-gray-50 p-4 mb-4 rounded border shadow-sm">
              <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
-               <input type="text" placeholder={t('table.orderId')} className="border p-2 rounded text-sm w-full" />
+              <input type="text" placeholder={t('table.orderId')} className="border p-2 rounded text-sm w-full" />
                <input type="text" placeholder={t('table.merchant')} className="border p-2 rounded text-sm w-full" />
                <input type="text" placeholder={t('table.customer')} className="border p-2 rounded text-sm w-full" />
                <input type="text" placeholder={t('table.status')} className="border p-2 rounded text-sm w-full" />
@@ -77,8 +88,8 @@ export default function Orders() {
             {showColumns && (
               <div className="absolute top-10 right-0 bg-white border border-gray-200 shadow-xl rounded p-3 w-48 z-20 flex flex-col gap-2 max-h-60 overflow-y-auto">
                 {Object.keys(visibleCols).map((col) => (
-                  <label key={col} className="flex items-center gap-2 text-sm capitalize">
-                    <input type="checkbox" checked={visibleCols[col as keyof typeof visibleCols]} onChange={() => toggleColumn(col as keyof typeof visibleCols)} />
+                  <label key={col} className="flex items-center gap-2 text-sm capitalize cursor-pointer">
+                    <input type="checkbox" checked={visibleCols[col as keyof typeof visibleCols]} onChange={() => toggleColumn(col as keyof typeof visibleCols)} className="rounded" />
                     {t('table.' + col)}
                   </label>
                 ))}
@@ -92,12 +103,12 @@ export default function Orders() {
 
         {isListView ? (
           <div className="space-y-4">
-             {mockOrders.map((order, index) => (
+             {filteredOrders.map((order, index) => (
               <div key={index} className="border border-gray-200 rounded-lg p-4 bg-gray-50 flex flex-col gap-2 text-sm">
                 <div className="flex justify-between items-center border-b pb-2 mb-2">
                    <div className="font-bold text-gray-800">{t('table.orderId')}: {order.id}</div>
                    <div className="flex gap-2"><button onClick={() => openDetails(order)} className="bg-blue-500 text-white px-3 py-1 rounded text-xs">{t('table.details')}</button></div>
-                   </div>
+                </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div><span className="text-gray-500 block text-xs">{t('table.merchant')}</span>{order.merchantName}</div>
                   <div><span className="text-gray-500 block text-xs">{t('table.customer')}</span>{order.customerName}</div>
@@ -128,7 +139,7 @@ export default function Orders() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200">
-                {mockOrders.map((order, index) => (
+                {filteredOrders.map((order, index) => (
                   <tr key={index} className="hover:bg-gray-50 group">
                     <td className="px-4 py-3"><input type="checkbox" /></td>
                     {visibleCols.id && <td className="px-4 py-3 font-medium">{order.id}</td>}
@@ -137,14 +148,16 @@ export default function Orders() {
                     {visibleCols.note && <td className="px-4 py-3 text-xs text-gray-400">{order.note || '-'}</td>}
                     {visibleCols.customer && <td className="px-4 py-3">{order.customerName}</td>}
                     {visibleCols.customerId && <td className="px-4 py-3">{order.customerId}</td>}
-                    {visibleCols.status && <td className="px-4 py-3"><span className="text-teal-600 bg-teal-50 px-2 py-1 rounded text-xs">{t('table.' + order.status + 'Status')}</span></td>}
+                    {visibleCols.status && <td className="px-4 py-3"><span className="text-teal-600 bg-teal-50 px-2 py-1 rounded text-xs">{order.status}</span></td>}
                     {visibleCols.price && <td className="px-4 py-3 font-bold">{order.price}</td>}
                     {visibleCols.profit && <td className="px-4 py-3 text-green-600">{order.profit}</td>}
                     {visibleCols.cost && <td className="px-4 py-3">{order.cost}</td>}
                     {visibleCols.points && <td className="px-4 py-3">{order.points}</td>}
                     {visibleCols.createTime && <td className="px-4 py-3 text-xs">{order.createTime}</td>}
                     {visibleCols.isVirtual && <td className="px-4 py-3">{order.isVirtual ? t('table.yes') : t('table.no')}</td>}
-                    <td className="px-4 py-3 text-center sticky right-0 bg-white group-hover:bg-gray-50 z-10 shadow-[-4px_0_10px_rgba(0,0,0,0.05)]"><button onClick={() => openDetails(order)} className="bg-blue-500 text-white px-3 py-1 rounded text-xs">{t('table.details')}</button></td>
+                    <td className="px-4 py-3 text-center sticky right-0 bg-white group-hover:bg-gray-50 z-10 shadow-[-4px_0_10px_rgba(0,0,0,0.05)]">
+                      <button onClick={() => openDetails(order)} className="bg-blue-500 text-white px-3 py-1 rounded text-xs">{t('table.details')}</button>
+                    </td>
                   </tr>
                 ))}
               </tbody>
