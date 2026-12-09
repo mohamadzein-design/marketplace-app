@@ -5,10 +5,10 @@ import Modal from '../components/Modal';
 export default function AutoOrders() {
   const { t } = useTranslation();
   
-  // States
   const [showSearch, setShowSearch] = useState(false);
   const [isListView, setIsListView] = useState(false);
-  const [showColumns, setShowColumns] = useState(false);
+  const [showColumns, setShowColumns] = useState(false); 
+  const [showExport, setShowExport] = useState(false); 
   
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   const [isAddOpen, setIsAddOpen] = useState(false);
@@ -18,23 +18,6 @@ export default function AutoOrders() {
   const [selectedOrder, setSelectedOrder] = useState<any>(null);
   const [editingOrder, setEditingOrder] = useState<any>(null);
 
-  const [orders, setOrders] = useState([
-    { id: '176417', merchantId: '90726', merchantUserId: '5251', user: '洪琛', qty: 1, startTime: '2026-11-28 11:54:37', status: 'Status 0', createTime: '2026-11-27 19:33:24', updateTime: '2026-11-27 19:33:24' },
-    { id: '176416', merchantId: '90726', merchantUserId: '5251', user: '严珊玲', qty: 1, startTime: '2026-11-28 09:06:22', status: 'Status 0', createTime: '2026-11-27 19:33:24', updateTime: '2026-11-27 19:33:24' },
-    { id: '176415', merchantId: '90726', merchantUserId: '5251', user: '柯祥蕊', qty: 1, startTime: '2026-11-27 19:32:21', status: 'Status 2', createTime: '2026-11-27 19:33:24', updateTime: '2026-11-27 19:33:24' },
-  ]);
-
-  const [newOrder, setNewOrder] = useState({ merchantId: 'VELA', userId: '', qty: 1, status: 'Status 0' });
-  const [batchOrders, setBatchOrders] = useState([{ merchantId: 'VELA', userId: '', qty: 1, startTime: '' }]);
-
-  // Pagination State
-  const [currentPage, setCurrentPage] = useState(1);
-  const rowsPerPage = 10;
-  const indexOfLastRow = currentPage * rowsPerPage;
-  const indexOfFirstRow = indexOfLastRow - rowsPerPage;
-  const currentRows = orders.slice(indexOfFirstRow, indexOfLastRow);
-
-  // Columns State
   const [visibleCols, setVisibleCols] = useState({
     id: true, merchantId: true, merchantUserId: true, user: true, qty: true, startTime: true, status: true, createTime: true, updateTime: true
   });
@@ -43,7 +26,28 @@ export default function AutoOrders() {
     setVisibleCols(prev => ({ ...prev, [col]: !prev[col] }));
   };
 
-  // Functions
+  const [orders, setOrders] = useState([
+    { id: '176417', merchantId: '90726', merchantUserId: '5251', user: '洪琛', qty: 1, startTime: '2026-11-28 11:54:37', status: 'Status 0', createTime: '2026-11-27 19:33:24', updateTime: '2026-11-27 19:33:24' },
+    { id: '176416', merchantId: '90726', merchantUserId: '5251', user: '严珊玲', qty: 1, startTime: '2026-11-28 09:06:22', status: 'Status 0', createTime: '2026-11-27 19:33:24', updateTime: '2026-11-27 19:33:24' },
+    { id: '176415', merchantId: '90726', merchantUserId: '5251', user: '柯祥蕊', qty: 1, startTime: '2026-11-27 19:32:21', status: 'Status 2', createTime: '2026-11-27 19:33:24', updateTime: '2026-11-27 19:33:24' },
+    { id: '176414', merchantId: '90736', merchantUserId: '5251', user: '廖伟艺', qty: 1, startTime: '2026-11-27 23:12:44', status: 'Status 0', createTime: '2026-11-27 19:33:03', updateTime: '2026-11-27 19:33:03' },
+    { id: '176413', merchantId: '90736', merchantUserId: '5251', user: '洪顺环', qty: 1, startTime: '2026-11-27 22:21:35', status: 'Status 0', createTime: '2026-11-27 19:33:03', updateTime: '2026-11-27 19:33:03' },
+    { id: '176412', merchantId: '90736', merchantUserId: '5251', user: '汤荔豪', qty: 1, startTime: '2026-11-27 21:32:31', status: 'Status 0', createTime: '2026-11-27 19:33:03', updateTime: '2026-11-27 19:33:03' },
+    { id: '176411', merchantId: '90736', merchantUserId: '5251', user: '萧薇璐', qty: 1, startTime: '2026-11-27 21:08:25', status: 'Status 0', createTime: '2026-11-27 19:33:03', updateTime: '2026-11-27 19:33:03' },
+    { id: '176410', merchantId: '90736', merchantUserId: '5251', user: '潘达', qty: 1, startTime: '2026-11-27 20:55:20', status: 'Status 1', createTime: '2026-11-27 19:33:03', updateTime: '2026-11-27 19:33:03' },
+    { id: '176409', merchantId: '90736', merchantUserId: '5251', user: '王伟英', qty: 1, startTime: '2026-11-27 20:10:12', status: 'Status 0', createTime: '2026-11-27 19:33:03', updateTime: '2026-11-27 19:33:03' },
+    { id: '176408', merchantId: '90736', merchantUserId: '5251', user: '游春霞', qty: 1, startTime: '2026-11-27 19:45:06', status: 'Status 0', createTime: '2026-11-27 19:33:03', updateTime: '2026-11-27 19:33:03' },
+  ]);
+
+  const [newOrder, setNewOrder] = useState({ merchantId: 'VELA', userId: '', qty: 1, status: 'Status 0' });
+  const [batchOrders, setBatchOrders] = useState([{ merchantId: 'VELA', userId: '', qty: 1, startTime: '' }]);
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const rowsPerPage = 10;
+  const indexOfLastRow = currentPage * rowsPerPage;
+  const indexOfFirstRow = indexOfLastRow - rowsPerPage;
+  const currentRows = orders.slice(indexOfFirstRow, indexOfLastRow);
+
   const openDetails = (order: any) => {
     setSelectedOrder(order);
     setIsDetailsOpen(true);
@@ -53,7 +57,6 @@ export default function AutoOrders() {
     setEditingOrder({ ...order });
     setIsEditOpen(true);
   };
-
   const handleUpdateOrder = (e: React.FormEvent) => {
     e.preventDefault();
     const updatedOrders = orders.map(o => o.id === editingOrder.id ? editingOrder : o);
@@ -84,21 +87,26 @@ export default function AutoOrders() {
     setOrders([...newOrdersArray, ...orders]);
     setIsBatchAddOpen(false);
   };
+
   return (
     <div className="bg-white rounded-lg shadow-sm border border-gray-200 relative">
       
-      {/* 1. Details Modal */}
       <Modal isOpen={isDetailsOpen} onClose={() => setIsDetailsOpen(false)} title={t('table.orderDetails')}>
         {selectedOrder && (
-          <div className="grid grid-cols-2 gap-4">
-             <div className="bg-gray-50 p-3 rounded border"><p className="text-xs text-gray-500">{t('table.id')}</p><p>{selectedOrder.id}</p></div>
-             <div className="bg-gray-50 p-3 rounded border"><p className="text-xs text-gray-500">{t('table.merchant')}</p><p>{selectedOrder.merchantId}</p></div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+             <div className="bg-gray-50 p-3 rounded border"><p className="text-xs text-gray-500">{t('table.id')}</p><p className="font-medium">{selectedOrder.id}</p></div>
+             <div className="bg-gray-50 p-3 rounded border"><p className="text-xs text-gray-500">{t('table.merchantId')}</p><p>{selectedOrder.merchantId}</p></div>
+             <div className="bg-gray-50 p-3 rounded border"><p className="text-xs text-gray-500">{t('table.merchantUserId')}</p><p>{selectedOrder.merchantUserId}</p></div>
              <div className="bg-gray-50 p-3 rounded border"><p className="text-xs text-gray-500">{t('table.user')}</p><p>{selectedOrder.user}</p></div>
+             <div className="bg-gray-50 p-3 rounded border"><p className="text-xs text-gray-500">{t('table.quantity')}</p><p>{selectedOrder.qty}</p></div>
+             <div className="bg-gray-50 p-3 rounded border"><p className="text-xs text-gray-500">{t('table.startTime')}</p><p>{selectedOrder.startTime}</p></div>
+             <div className="bg-gray-50 p-3 rounded border"><p className="text-xs text-gray-500">{t('table.status')}</p><p>{selectedOrder.status}</p></div>
+             <div className="bg-gray-50 p-3 rounded border"><p className="text-xs text-gray-500">{t('table.createTime')}</p><p>{selectedOrder.createTime}</p></div>
+             <div className="bg-gray-50 p-3 rounded border"><p className="text-xs text-gray-500">{t('table.updateTime')}</p><p>{selectedOrder.updateTime}</p></div>
           </div>
         )}
       </Modal>
 
-      {/* 2. Add Modal */}
       <Modal isOpen={isAddOpen} onClose={() => setIsAddOpen(false)} title={t('table.addNewOrder')}>
         <form onSubmit={handleSaveOrder} className="space-y-4">
           <div><label className="block text-sm mb-1 font-medium">{t('table.selectMerchant')}:</label><select className="w-full border p-2 rounded" value={newOrder.merchantId} onChange={(e) => setNewOrder({...newOrder, merchantId: e.target.value})}><option value="VELA">VELA</option></select></div>
@@ -108,7 +116,6 @@ export default function AutoOrders() {
         </form>
       </Modal>
 
-      {/* 3. Edit Modal */}
       <Modal isOpen={isEditOpen} onClose={() => setIsEditOpen(false)} title={t('table.editOrder')}>
         {editingOrder && (
           <form onSubmit={handleUpdateOrder} className="space-y-4">
@@ -128,7 +135,6 @@ export default function AutoOrders() {
         )}
       </Modal>
 
-      {/* 4. Batch Add Modal */}
       <Modal isOpen={isBatchAddOpen} onClose={() => setIsBatchAddOpen(false)} title={t('table.batchAdd')}>
         <div className="space-y-4">
           <div className="overflow-x-auto border rounded">
@@ -160,9 +166,7 @@ export default function AutoOrders() {
         </div>
       </Modal>
 
-      {/* Main UI */}
       <div className="p-3 md:p-4">
-        
         {showSearch && (
           <div className="bg-gray-50 p-4 mb-4 rounded border shadow-sm">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
@@ -182,12 +186,12 @@ export default function AutoOrders() {
             <button onClick={() => setIsBatchAddOpen(true)} className="bg-teal-500 text-white px-3 md:px-4 py-2 rounded text-sm">+ {t('table.batchAdd')}</button>
           </div>
           
-          <div className="flex gap-1 md:gap-2 border border-gray-300 rounded p-1 bg-gray-50 text-gray-600 relative">
+          <div className="flex gap-1 md:gap-2 border border-gray-300 rounded p-1 bg-gray-50 text-gray-600 relative z-[100]">
             <button onClick={() => setIsListView(!isListView)} className={"p-1 rounded " + (isListView ? "bg-blue-100 text-blue-600" : "hover:bg-gray-200")}><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path></svg></button>
+            <button onClick={() => { setShowColumns(!showColumns); setShowExport(false); }} className="p-1 hover:bg-gray-200 rounded"><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg></button>
             
-            <button onClick={() => setShowColumns(!showColumns)} className="p-1 hover:bg-gray-200 rounded"><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg></button>
             {showColumns && (
-              <div className="absolute top-10 right-0 bg-white border border-gray-200 shadow-xl rounded p-3 w-48 z-20 flex flex-col gap-2 max-h-60 overflow-y-auto">
+              <div className="absolute top-full mt-1 right-0 bg-white border border-gray-200 shadow-xl rounded p-3 w-52 z-[100] flex flex-col gap-2 max-h-60 overflow-y-auto">
                 <p className="text-xs font-bold text-gray-500 mb-1 border-b pb-1">{t('table.columns')}</p>
                 {Object.keys(visibleCols).map((col) => (
                   <label key={col} className="flex items-center gap-2 text-sm capitalize cursor-pointer">
@@ -198,16 +202,24 @@ export default function AutoOrders() {
               </div>
             )}
 
-            <button className="p-1 hover:bg-gray-200 rounded"><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg></button>
+            <button onClick={() => { setShowExport(!showExport); setShowColumns(false); }} className="p-1 hover:bg-gray-200 rounded"><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg></button>
+            
+            {showExport && (
+              <div className="absolute top-full mt-1 right-0 bg-white border border-gray-200 shadow-xl rounded p-2 w-32 z-[100] flex flex-col">
+                {['JSON', 'XML', 'CSV', 'TXT', 'Excel'].map(f => (
+                  <button key={f} className="text-left px-2 py-1 text-sm hover:bg-gray-100 rounded">{f}</button>
+                ))}
+              </div>
+            )}
+            
             <button onClick={() => setShowSearch(!showSearch)} className={"p-1 rounded " + (showSearch ? "bg-blue-100 text-blue-600" : "hover:bg-gray-200")}><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
           </div>
         </div>
+
         {isListView ? (
           <div className="space-y-4">
             {currentRows.map((order, index) => (
               <div key={index} className="border border-gray-200 rounded-lg p-4 bg-gray-50 flex flex-col text-sm">
-                
-                {/* عرض القائمة العمودية مطابق للسكرين شوت */}
                 <div className="flex py-1"><span className="w-32 text-gray-500 font-medium">Id</span> <span>{order.id}</span></div>
                 <div className="flex py-1"><span className="w-32 text-gray-500 font-medium">Mer_id</span> <span>{order.merchantId}</span></div>
                 <div className="flex py-1"><span className="w-32 text-gray-500 font-medium">商户的用户ID</span> <span>{order.merchantUserId}</span></div>
@@ -269,7 +281,6 @@ export default function AutoOrders() {
           </div>
         )}
 
-        {/* Pagination */}
         <div className="flex flex-col md:flex-row justify-between items-center mt-4 text-sm text-gray-600 gap-4">
           <div>
             Showing {indexOfFirstRow + 1} to {Math.min(indexOfLastRow, orders.length)} of {orders.length} rows

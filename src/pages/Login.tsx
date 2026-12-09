@@ -13,23 +13,16 @@ export default function Login() {
     i18n.changeLanguage(lang)
   }
 
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleLogin = () => {
     navigate('/orders');
   }
 
   return (
     <div className="min-h-screen bg-slate-900 flex items-center justify-center p-4 font-sans">
       <div className="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md">
-        
         <div className="flex justify-between items-center mb-8">
           <h1 className="text-2xl font-bold text-slate-800">{t('welcome')}</h1>
-          
-          <select 
-            value={language} 
-            onChange={handleLanguageChange}
-            className="border border-slate-300 rounded-md p-1 text-sm outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer bg-white"
-          >
+          <select value={language} onChange={handleLanguageChange} className="border border-slate-300 rounded-md p-1 text-sm outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer bg-white">
             <option value="en">English</option>
             <option value="tr">Türkçe</option>
             <option value="es">Español</option>
@@ -38,8 +31,7 @@ export default function Login() {
             <option value="zh">中文</option>
           </select>
         </div>
-
-        <form className="space-y-6" onSubmit={handleLogin} >
+        <div className="space-y-6">
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">{t('email')}</label>
             <input type="email" className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="you@example.com" />
@@ -48,10 +40,10 @@ export default function Login() {
             <label className="block text-sm font-medium text-slate-700 mb-1">{t('password')}</label>
             <input type="password" className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="••••••••" />
           </div>
-          <button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg">
+          <button type="button" onClick={handleLogin} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg">
             {t('signIn')}
           </button>
-        </form>
+        </div>
       </div>
     </div>
   )

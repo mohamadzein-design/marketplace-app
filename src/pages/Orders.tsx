@@ -4,9 +4,15 @@ import Modal from '../components/Modal';
 
 const mockOrders = [
   { id: '202611282043742452652', merchantId: '5251', merchantName: 'Fashion ista', note: 'urgent', customerName: '庄淑世', customerId: '90711', status: 'pending', statusCode: 0, price: '411.75', profit: '82.35', cost: '329.40', points: '0.00', createTime: '2026-11-27 19:28:55', isVirtual: false },
-  { id: '202611283011283258254', merchantId: '4688', merchantName: 'The Luxe Gallery', note: '', customerName: '潘达', customerId: '89964', status: 'pending', statusCode: 1, price: '1037.50', profit: '207.50', cost: '830.00', points: '0.00', createTime: '2026-11-27 19:27:16', isVirtual: false },
-  { id: '2026112827072274475250', merchantId: '5315', merchantName: 'Gaviliafemardbeauty', note: 'gift', customerName: '颜才珍', customerId: '90792', status: 'shipped', statusCode: 2, price: '10356.40', profit: '2071.20', cost: '8285.20', points: '0.00', createTime: '2026-11-27 19:25:56', isVirtual: false },
-  { id: '2026112892423057465697', merchantId: '4688', merchantName: 'The Luxe Gallery', note: '', customerName: '王伟英', customerId: '89964', status: 'shipped', statusCode: 4, price: '900.44', profit: '180.09', cost: '720.35', points: '0.00', createTime: '2026-11-27 19:23:49', isVirtual: false },
+  { id: '202611283011283258254', merchantId: '4688', merchantName: 'The Luxe Gallery', note: '', customerName: '潘达', customerId: '89964', status: 'pending', statusCode: 0, price: '1037.50', profit: '207.50', cost: '830.00', points: '0.00', createTime: '2026-11-27 19:27:16', isVirtual: false },
+  { id: '2026112827072274475250', merchantId: '5315', merchantName: 'Gaviliafemardbeauty', note: 'gift', customerName: '颜才珍', customerId: '90792', status: 'shipped', statusCode: 1, price: '10356.40', profit: '2071.20', cost: '8285.20', points: '0.00', createTime: '2026-11-27 19:25:56', isVirtual: false },
+  { id: '2026112836839740385049', merchantId: '4198', merchantName: 'Left Bank Menswear', note: '', customerName: '卓宛融', customerId: '89346', status: 'pending', statusCode: 0, price: '312.83', profit: '62.57', cost: '250.26', points: '0.00', createTime: '2026-11-27 19:25:22', isVirtual: false },
+  { id: '2026112892423057465697', merchantId: '4688', merchantName: 'The Luxe Gallery', note: '', customerName: '王伟英', customerId: '89964', status: 'shipped', statusCode: 2, price: '900.44', profit: '180.09', cost: '720.35', points: '0.00', createTime: '2026-11-27 19:25:12', isVirtual: false },
+  { id: '2026112883273173449752', merchantId: '5342', merchantName: 'ARKET', note: '', customerName: '萧薇璐', customerId: '90830', status: 'pending', statusCode: 0, price: '593.75', profit: '118.75', cost: '475.00', points: '0.00', createTime: '2026-11-27 19:24:26', isVirtual: false },
+  { id: '2026112865502108515350', merchantId: '4688', merchantName: 'The Luxe Gallery', note: 'box', customerName: '谢林平', customerId: '89964', status: 'shipped', statusCode: 2, price: '631.25', profit: '126.25', cost: '505.00', points: '0.00', createTime: '2026-11-27 19:23:49', isVirtual: false },
+  { id: '2026112814781390455348', merchantId: '4688', merchantName: 'The Luxe Gallery', note: '', customerName: '游春霞', customerId: '89964', status: 'shipped', statusCode: 4, price: '1637.08', profit: '327.42', cost: '1309.66', points: '0.00', createTime: '2026-11-27 19:23:49', isVirtual: false },
+  { id: '2026112810009287511015', merchantId: '5255', merchantName: 'Nexford', note: '', customerName: '董素芬', customerId: '90716', status: 'pending', statusCode: 0, price: '1993.75', profit: '398.75', cost: '1595.00', points: '0.00', createTime: '2026-11-27 19:22:22', isVirtual: true },
+  { id: '2026112860437906435148', merchantId: '5297', merchantName: 'VALMCRA', note: '', customerName: '高静佳', customerId: '90772', status: 'pending', statusCode: 0, price: '537.50', profit: '107.50', cost: '430.00', points: '0.00', createTime: '2026-11-27 19:21:39', isVirtual: false },
 ];
 
 export default function Orders() {
@@ -29,7 +35,6 @@ export default function Orders() {
   const toggleColumn = (col: keyof typeof visibleCols) => {
     setVisibleCols(prev => ({ ...prev, [col]: !prev[col] }));
   };
-
   const openDetails = (order: any) => {
     setSelectedOrder(order);
     setIsModalOpen(true);
@@ -64,7 +69,7 @@ export default function Orders() {
         {showSearch && (
           <div className="bg-gray-50 p-4 mb-4 rounded border shadow-sm">
              <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
-              <input type="text" placeholder={t('table.orderId')} className="border p-2 rounded text-sm w-full" />
+               <input type="text" placeholder={t('table.orderId')} className="border p-2 rounded text-sm w-full" />
                <input type="text" placeholder={t('table.merchant')} className="border p-2 rounded text-sm w-full" />
                <input type="text" placeholder={t('table.customer')} className="border p-2 rounded text-sm w-full" />
                <input type="text" placeholder={t('table.status')} className="border p-2 rounded text-sm w-full" />
@@ -82,11 +87,14 @@ export default function Orders() {
             </button>
           </div>
           
-          <div className="flex gap-1 md:gap-2 border border-gray-300 rounded p-1 bg-gray-50 text-gray-600 relative">
+          <div className="flex gap-1 md:gap-2 border border-gray-300 rounded p-1 bg-gray-50 text-gray-600 relative z-[100]">
             <button onClick={() => setIsListView(!isListView)} className={"p-1 rounded " + (isListView ? "bg-blue-100 text-blue-600" : "hover:bg-gray-200")}><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path></svg></button>
-            <button onClick={() => { setShowColumns(!showColumns); setShowExport(false); }} className="p-1 hover:bg-gray-200 rounded"><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg></button>
+            
+            <button onClick={() => { setShowColumns(!showColumns); setShowExport(false); }} className="p-1 hover:bg-gray-200 rounded"><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 0122v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg></button>
+            
+            {/* القائمة المنسدلة - تطلع لتحت مع z-index عالي */}
             {showColumns && (
-              <div className="absolute top-10 right-0 bg-white border border-gray-200 shadow-xl rounded p-3 w-48 z-20 flex flex-col gap-2 max-h-60 overflow-y-auto">
+              <div className="absolute top-full mt-1 right-0 bg-white border border-gray-200 shadow-xl rounded p-3 w-52 z-[100] flex flex-col gap-2 max-h-60 overflow-y-auto">
                 {Object.keys(visibleCols).map((col) => (
                   <label key={col} className="flex items-center gap-2 text-sm capitalize cursor-pointer">
                     <input type="checkbox" checked={visibleCols[col as keyof typeof visibleCols]} onChange={() => toggleColumn(col as keyof typeof visibleCols)} className="rounded" />
@@ -95,8 +103,17 @@ export default function Orders() {
                 ))}
               </div>
             )}
+            
             <button onClick={() => { setShowExport(!showExport); setShowColumns(false); }} className="p-1 hover:bg-gray-200 rounded"><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg></button>
-            {showExport && (<div className="absolute top-10 right-0 bg-white border border-gray-200 shadow-xl rounded p-2 w-32 z-20 flex flex-col">{['JSON', 'CSV', 'Excel'].map(f => (<button key={f} className="text-left px-2 py-1 text-sm hover:bg-gray-100">{f}</button>))}</div>)}
+            
+            {showExport && (
+              <div className="absolute top-full mt-1 right-0 bg-white border border-gray-200 shadow-xl rounded p-2 w-32 z-[100] flex flex-col">
+                {['JSON', 'XML', 'CSV', 'TXT', 'Excel'].map(f => (
+                  <button key={f} className="text-left px-2 py-1 text-sm hover:bg-gray-100 rounded">{f}</button>
+                ))}
+              </div>
+            )}
+            
             <button onClick={() => setShowSearch(!showSearch)} className={"p-1 rounded " + (showSearch ? "bg-blue-100 text-blue-600" : "hover:bg-gray-200")}><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
           </div>
         </div>
