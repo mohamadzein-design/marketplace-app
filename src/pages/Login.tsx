@@ -14,7 +14,7 @@ export default function Login() {
   }
 
   const handleLogin = () => {
-    navigate('/orders');
+    navigate('/admin/orders');
   }
 
   return (

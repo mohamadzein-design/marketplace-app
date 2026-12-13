@@ -3,19 +3,24 @@ import Layout from './components/Layout';
 import Orders from './pages/Orders';
 import Login from './pages/Login';
 import AutoOrders from './pages/AutoOrders';
+import Splash from './pages/storefront/Splash'; 
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Login />} />
-        <Route path="/login" element={<Login />} />
+        {/* 1. واجهة الزبون (الرئيسية) */}
+        <Route path="/" element={<Splash />} />
+        
+        {/* 2. لوحة التحكم (Admin) */}
+        <Route path="/admin" element={<Login />} />
         
         <Route element={<Layout />}>
-          <Route path="/orders" element={<Orders />} />
-          <Route path="/auto-orders" element={<AutoOrders />} />
+          <Route path="/admin/orders" element={<Orders />} />
+          <Route path="/admin/auto-orders" element={<AutoOrders />} />
         </Route>
-
+        
+        {/* أي رابط غلط بيرجع للصفحة الرئيسية */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
