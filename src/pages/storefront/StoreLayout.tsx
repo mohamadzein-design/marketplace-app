@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Search, ShoppingCart, User, Globe, Menu, ChevronDown } from 'lucide-react';
+import { Search, ShoppingCart, User, Globe, Menu } from 'lucide-react';
 import { useNavigate, Outlet } from 'react-router-dom';
 
 export default function StoreLayout() {
