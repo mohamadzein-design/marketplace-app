@@ -51,7 +51,7 @@ export default function Splash() {
           <button onClick={() => i18n.changeLanguage(i18n.language === 'en' ? 'tr' : 'en')} className="p-2 bg-gray-100 rounded-md hover:bg-gray-200">
             <svg className="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
           </button>
-          <button onClick={() => navigate('/store')} className="bg-gradient-to-r from-[#b91c1c] to-[#1e3a8a] text-white px-4 py-2 rounded text-sm font-bold shadow hover:opacity-90">
+          <button onClick={() => navigate('/languages')} className="bg-gradient-to-r from-[#b91c1c] to-[#1e3a8a] text-white px-4 py-2 rounded text-sm font-bold shadow hover:opacity-90">
             {t('settleInNow')}
           </button>
         </div>
@@ -62,7 +62,7 @@ export default function Splash() {
         {heroSlides.map((slide, index) => (
           <div 
             key={slide.id} 
-            onClick={() => navigate('/store')} 
+            onClick={() => navigate('/languages')} 
             className={'absolute inset-0 transition-opacity duration-700 flex flex-col md:flex-row items-center justify-between px-8 md:px-24 cursor-pointer ' + slide.bg + ' ' + (activeSlide === index ? 'opacity-100 z-10' : 'opacity-0 z-0')}
           >
             <div className="md:w-1/2 text-center md:text-left mt-8 md:mt-0">
@@ -227,7 +227,7 @@ export default function Splash() {
         <div className="absolute left-10 top-1/2 -translate-y-1/2 opacity-10 text-9xl font-bold font-serif select-none pointer-events-none">3</div>
         <div className="absolute right-10 top-1/2 -translate-y-1/2 opacity-10 text-9xl font-bold font-serif select-none pointer-events-none">3</div>
         <h2 className="text-3xl md:text-4xl font-bold relative z-10 mb-8">{t('bannerTitle')}</h2>
-        <button onClick={() => navigate('/store')} className="bg-white text-gray-800 px-8 py-3 rounded font-bold hover:bg-gray-200 hover:text-black transition-colors relative z-10 mb-12 shadow-md">
+        <button onClick={() => navigate('/languages')} className="bg-white text-gray-800 px-8 py-3 rounded font-bold hover:bg-gray-200 hover:text-black transition-colors relative z-10 mb-12 shadow-md">
           {t('settleInNow')}
         </button>
         <div className="text-sm text-blue-200 relative z-10 w-full text-left px-8 md:px-24">

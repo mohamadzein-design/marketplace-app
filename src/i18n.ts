@@ -3,6 +3,7 @@ import { initReactI18next } from 'react-i18next';
 
 const resources = {
   en: {
+    languageSelectTitle: "PICKPICK is available in the following countries",
     translation: {
       welcome: "Welcome Back", email: "Email", password: "Password", signIn: "Sign In",
       dashboard: "Dashboard", orders: "Order Management", autoOrders: "Auto Orders", searchMenu: "Search menu...",
