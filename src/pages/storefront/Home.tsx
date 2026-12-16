@@ -1,8 +1,12 @@
 import { useState, useEffect } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { useCart } from './CartContext';
+import { useNavigate } from 'react-router-dom';
 
 export default function Home() {
   const [currentBanner, setCurrentBanner] = useState(0);
+  const navigate = useNavigate();
+  const { addToCart } = useCart();
 
   const banners = [
     [
@@ -61,7 +65,7 @@ export default function Home() {
 
   return (
     <div className="space-y-10 pb-16">
-      
+
       {/* 1. سلايدر الإعلانات */}
       <div className="relative w-full h-[250px] md:h-[350px] rounded-xl overflow-hidden bg-gray-200">
         {banners.map((bannerGroup, index) => (
@@ -95,9 +99,9 @@ export default function Home() {
       <section>
         <div className="flex justify-between items-end mb-4">
           <h2 className="text-2xl font-bold text-[#c2214a]">Hot selling products</h2>
-          <button className="text-blue-600 text-sm hover:underline flex items-center gap-1 font-medium">View All <ArrowRight size={14} /></button>
+          <button onClick={() => navigate('/store/products')} className="text-blue-600 text-sm hover:underline flex items-center gap-1 font-medium">View All <ArrowRight size={14} /></button>
         </div>
-        
+
         <div className="flex overflow-x-auto gap-4 pb-4 snap-x hide-scrollbar">
           {hotProducts.map((product) => (
             <div key={product.id} className="min-w-[160px] md:min-w-[200px] bg-white rounded-lg shadow-sm border border-gray-100 group cursor-pointer snap-start flex flex-col">
@@ -107,6 +111,12 @@ export default function Home() {
               <div className="p-3 border-t border-gray-50 flex-1 flex flex-col justify-between">
                 <p className="text-xs text-gray-600 line-clamp-2 leading-tight">{product.name}</p>
                 <p className="text-sm font-bold text-[#c2214a] mt-2">{product.price}</p>
+                <button
+                  onClick={(e) => { e.stopPropagation(); addToCart({ ...product, qty: 1, price: parseFloat(product.price.replace('$', '').replace(',', '')) }); }}
+                  className="mt-2 w-full bg-[#1d8cf8] text-white text-xs font-bold py-1.5 rounded hover:bg-blue-600 transition-colors"
+                >
+                  Add to Cart
+                </button>
               </div>
             </div>
           ))}
@@ -116,7 +126,7 @@ export default function Home() {
       {/* 4. قسم New Discoveries */}
       <section>
         <h2 className="text-2xl font-bold text-[#c2214a] mb-4">New discoveries every day</h2>
-        
+
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
           {newDiscoveries.map((product) => (
             <div key={product.id} className="bg-white rounded-lg shadow-sm border border-gray-100 group cursor-pointer flex flex-col">
@@ -126,6 +136,12 @@ export default function Home() {
               <div className="p-3 border-t border-gray-50 flex-1 flex flex-col justify-between">
                 <p className="text-xs text-gray-600 line-clamp-2 leading-tight h-8">{product.name}</p>
                 <p className="text-sm font-bold text-[#c2214a] mt-2">{product.price}</p>
+                <button
+                  onClick={(e) => { e.stopPropagation(); addToCart({ ...product, qty: 1, price: parseFloat(product.price.replace('$', '').replace(',', '')) }); }}
+                  className="mt-2 w-full bg-[#1d8cf8] text-white text-xs font-bold py-1.5 rounded hover:bg-blue-600 transition-colors"
+                >
+                  Add to Cart
+                </button>
               </div>
             </div>
           ))}
