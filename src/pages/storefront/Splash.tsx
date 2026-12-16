@@ -12,10 +12,10 @@ export default function Splash() {
   const [hoveredStat, setHoveredStat] = useState<number | null>(null);
 
   const heroSlides = [
-  { id: 1, title: t('heroTitle1'), bg: 'bg-[#cbd5e1]', text: 'text-[#1e3a8a]', btn: t('settleInNow'), img: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=600&auto=format&fit=crop' },
-  { id: 2, title: t('heroTitle2'), bg: 'bg-[#2563eb]', text: 'text-white', btn: t('details'), img: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?q=80&w=600&auto=format&fit=crop' },
-  { id: 3, title: t('heroTitle3'), bg: 'bg-[#cbd5e1]', text: 'text-[#1e3a8a]', btn: t('settleInNow'), img: 'https://images.unsplash.com/photo-1586528116311-ad8ed7c508b0?q=80&w=600&auto=format&fit=crop' },
-  { id: 4, title: t('heroTitle4'), bg: 'bg-[#cbd5e1]', text: 'text-[#1e3a8a]', btn: t('settleInNow'), img: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=600&auto=format&fit=crop' },
+  { id: 1, title: t('heroTitle1'), bg: 'bg-violet-50', text: 'text-violet-800', btn: t('settleInNow'), img: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=600&auto=format&fit=crop' },
+  { id: 2, title: t('heroTitle2'), bg: 'bg-violet-100', text: 'text-violet-900', btn: t('details'), img: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?q=80&w=600&auto=format&fit=crop' },
+  { id: 3, title: t('heroTitle3'), bg: 'bg-violet-50', text: 'text-violet-800', btn: t('settleInNow'), img: 'https://images.unsplash.com/photo-1556740758-90de374c12ad?q=80&w=600&auto=format&fit=crop' },
+  { id: 4, title: t('heroTitle4'), bg: 'bg-violet-50', text: 'text-violet-800', btn: t('settleInNow'), img: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=600&auto=format&fit=crop' },
 ];
 
   useEffect(() => {
