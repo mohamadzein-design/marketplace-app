@@ -15,14 +15,19 @@ interface CartContextType {
   updateQty: (id: number, qty: number) => void;
   clearCart: () => void;
   total: number;
+  isLoggedIn: boolean;
+  setIsLoggedIn: (v: boolean) => void;
+  isLoginOpen: boolean;
+  setIsLoginOpen: (v: boolean) => void;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>([]);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
 
-  // إضافة منتج
   const addToCart = (item: CartItem) => {
     setCart((prev) => {
       const existing = prev.find((i) => i.id === item.id);
@@ -33,25 +38,21 @@ export function CartProvider({ children }: { children: ReactNode }) {
     });
   };
 
-  // حذف منتج
   const removeFromCart = (id: number) => {
     setCart((prev) => prev.filter((i) => i.id !== id));
   };
 
-  // تعديل الكمية
   const updateQty = (id: number, qty: number) => {
     if (qty < 1) return;
     setCart((prev) => prev.map((i) => i.id === id ? { ...i, qty } : i));
   };
 
-  // تفريغ السلة
   const clearCart = () => setCart([]);
 
-  // المجموع الكلي
   const total = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
 
   return (
-    <CartContext.Provider value={{ cart, addToCart, removeFromCart, updateQty, clearCart, total }}>
+    <CartContext.Provider value={{ cart, addToCart, removeFromCart, updateQty, clearCart, total, isLoggedIn, setIsLoggedIn, isLoginOpen, setIsLoginOpen }}>
       {children}
     </CartContext.Provider>
   );
