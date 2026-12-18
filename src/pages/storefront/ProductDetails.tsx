@@ -209,6 +209,8 @@ export default function ProductDetails() {
       </div>
 
 {/* You may also like */}
+<div className="mt-12 mb-6 h-1 bg-violet-400 rounded opacity-90"></div>
+
 <div className="mt-12">
   <h2 className="text-lg font-bold text-gray-800 mb-4">You may also like</h2>
   <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
