@@ -1,0 +1,48 @@
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+
+export default function MyOrders() {
+  const [activeTab, setActiveTab] = useState('Payment to be made');
+
+  const tabs = [
+    'Payment to be made',
+    'Waiting for delivery',
+    'Waiting for receipt',
+    'Completed',
+    'Refund/After-sales'
+  ];
+
+  return (
+    <div className="bg-white rounded-xl shadow-sm p-6">
+      <h1 className="text-2xl font-bold text-gray-800 mb-6">My Orders</h1>
+
+      {/* التبويبات */}
+      <div className="flex w-full border-b border-gray-200 mb-6 text-sm">
+        {tabs.map((tab) => (
+          <button
+            key={tab}
+            onClick={() => setActiveTab(tab)}
+            className={"relative flex-1 px-2 py-3 text-center transition-colors whitespace-nowrap " + (activeTab === tab ? 'text-violet-600 font-semibold' : 'text-gray-500 hover:text-gray-800')}
+          >
+            {tab}
+            {activeTab === tab && (
+              <motion.div
+                layoutId="activeTabIndicator"
+                className="absolute bottom-0 left-0 right-0 h-0.5 bg-violet-600"
+                transition={{ type: "spring", stiffness: 500, damping: 30 }}
+              />
+            )}
+          </button>
+        ))}
+      </div>
+
+      {/* المحتوى */}
+      <div className="flex flex-col items-center justify-center py-16 text-gray-500">
+        <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mb-4">
+          <span className="text-3xl">📦</span>
+        </div>
+        <p className="text-sm">No data yet</p>
+      </div>
+    </div>
+  );
+}

@@ -1,16 +1,19 @@
 import { useState } from 'react';
 import { Search, ShoppingCart, User, Globe, Menu, X } from 'lucide-react';
-import { useNavigate, Outlet } from 'react-router-dom';
+import { useNavigate, useLocation, Outlet } from 'react-router-dom';
 import { useCart } from './CartContext';
 import ChatModal from './ChatModal';
 
 export default function StoreLayout() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { cart, isLoggedIn, setIsLoggedIn, isLoginOpen, setIsLoginOpen } = useCart();
   
   const [searchQuery, setSearchQuery] = useState('');
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const isAccountPage = location.pathname.startsWith('/store/account');
 
   const categories = [
     'Lifestyle', 'Men Shoes', 'Women Shoes', 'Accessories', 
@@ -63,10 +66,11 @@ export default function StoreLayout() {
               <span className="text-[10px] md:text-xs hidden sm:block">Home</span>
             </button>
             
-            <button onClick={() => setIsLoginOpen(true)} className="flex flex-col items-center hover:text-violet-600 transition-colors">
+            <button onClick={() => isLoggedIn ? navigate('/store/account') : setIsLoginOpen(true)} className="flex flex-col items-center hover:text-violet-600 transition-colors">
               <User size={20} className="md:w-6 md:h-6 mb-0.5 md:mb-1" />
               <span className="text-[10px] md:text-xs hidden sm:block">{isLoggedIn ? 'Hi, User' : 'Account'}</span>
             </button>
+            
             <button onClick={() => isLoggedIn ? navigate('/store/cart') : setIsLoginOpen(true)} className="flex flex-col items-center hover:text-violet-600 transition-colors relative">
               <ShoppingCart size={20} className="md:w-6 md:h-6 mb-0.5 md:mb-1" />
               <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[8px] md:text-[10px] w-4 h-4 rounded-full flex items-center justify-center">{cart.length}</span>
@@ -95,26 +99,32 @@ export default function StoreLayout() {
         </div>
       </header>
 
-      <div className="bg-violet-50 text-violet-700 text-[10px] md:text-xs py-1.5 md:py-2 overflow-hidden flex whitespace-nowrap border-b border-violet-200">
-        <div className="animate-marquee inline-block">
-          One-stop management Store, inventory, orders, promotions, creator partnerships and customer service are all completed in the PICKPICK store. &nbsp;&nbsp;&nbsp;
+      {/* الشريط المتحرك (مخفي بصفحات الحساب) */}
+      {!isAccountPage && (
+        <div className="bg-violet-50 text-violet-700 text-[10px] md:text-xs py-1.5 md:py-2 overflow-hidden flex whitespace-nowrap border-b border-violet-200">
+          <div className="animate-marquee inline-block">
+            One-stop management Store, inventory, orders, promotions, creator partnerships and customer service are all completed in the PICKPICK store. &nbsp;&nbsp;&nbsp;
+          </div>
         </div>
-      </div>
+      )}
 
       <div className="max-w-[1400px] mx-auto flex gap-6 px-3 md:px-4 py-4 md:py-6">
         
-        <aside className="w-64 flex-shrink-0 hidden md:block">
-          <div className="bg-white rounded-lg shadow-sm overflow-hidden sticky top-24 p-4">
-            <h3 className="font-bold text-gray-800 mb-4 flex items-center gap-2 text-lg"><Menu size={20} /> Categories</h3>
-            <ul className="text-sm text-gray-600 space-y-1">
-              {categories.map((cat, idx) => (
-                <li key={idx} onClick={() => navigate('/store?category=' + encodeURIComponent(cat))} className="px-3 py-2 hover:bg-violet-50 hover:text-violet-600 cursor-pointer transition-colors rounded-md font-medium">
-                  {cat}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </aside>
+        {/* القائمة الجانبية للمتجر (مخفية بصفحات الحساب) */}
+        {!isAccountPage && (
+          <aside className="w-64 flex-shrink-0 hidden md:block">
+            <div className="bg-white rounded-lg shadow-sm overflow-hidden sticky top-24 p-4">
+              <h3 className="font-bold text-gray-800 mb-4 flex items-center gap-2 text-lg"><Menu size={20} /> Categories</h3>
+              <ul className="text-sm text-gray-600 space-y-1">
+                {categories.map((cat, idx) => (
+                  <li key={idx} onClick={() => navigate('/store?category=' + encodeURIComponent(cat))} className="px-3 py-2 hover:bg-violet-50 hover:text-violet-600 cursor-pointer transition-colors rounded-md font-medium">
+                    {cat}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </aside>
+        )}
 
         <main className="flex-1 min-w-0">
           <Outlet />
@@ -139,6 +149,7 @@ export default function StoreLayout() {
           </div>
         </div>
       )}
+
       <button onClick={() => setIsChatOpen(true)} className="fixed bottom-6 right-6 md:bottom-10 md:right-10 bg-violet-600 hover:bg-violet-700 text-white flex flex-col items-center justify-center w-14 h-14 md:w-16 md:h-16 rounded-full shadow-lg z-50 transition-transform hover:scale-105">
         <div className="text-xl md:text-2xl mb-0.5">🎧</div>
         <span className="text-[8px] md:text-[10px]">Assistant</span>
