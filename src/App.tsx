@@ -26,6 +26,8 @@ import ProductManagement from './pages/storefront/account/ProductManagement';
 import StoreOrders from './pages/storefront/account/StoreOrders';
 import InternalMessage from './pages/storefront/account/InternalMessage';
 import MyConsultations from './pages/storefront/account/MyConsultations';
+import StorePage from './pages/storefront/StorePage';
+
 
 function App() {
   return (
@@ -54,6 +56,7 @@ function App() {
               <Route path="messages" element={<InternalMessage />} />
               <Route path="consultations" element={<MyConsultations />} />
             </Route>
+            <Route path="store/:storeId" element={<StorePage />} />
             <Route index element={<Home />} />
             <Route path="cart" element={<Cart />} />
             <Route path="products" element={<AllProducts />} />
@@ -69,7 +72,7 @@ function App() {
 
           <Route path="/languages" element={<LanguageSelect />} />
 
-
+          
 
           {/* 4. أي رابط غلط */}
           <Route path="*" element={<Navigate to="/" replace />} />
