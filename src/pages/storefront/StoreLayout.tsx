@@ -8,7 +8,7 @@ export default function StoreLayout() {
   const navigate = useNavigate();
   const location = useLocation();
   const { cart, isLoggedIn, setIsLoggedIn, isLoginOpen, setIsLoginOpen } = useCart();
-  
+
   const [searchQuery, setSearchQuery] = useState('');
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -16,8 +16,8 @@ export default function StoreLayout() {
   const isAccountPage = location.pathname.startsWith('/store/account');
 
   const categories = [
-    'Lifestyle', 'Men Shoes', 'Women Shoes', 'Accessories', 
-    'Men Clothing', 'Women Bags', 'Men Bags', 'Women Clothing', 
+    'Lifestyle', 'Men Shoes', 'Women Shoes', 'Accessories',
+    'Men Clothing', 'Women Bags', 'Men Bags', 'Women Clothing',
     'Girls', 'Boys', 'Global Purchase'
   ];
 
@@ -29,26 +29,29 @@ export default function StoreLayout() {
 
   return (
     <div className="min-h-screen bg-[#f5f5f5] font-sans relative">
-      
+
       <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
         <div className="max-w-[1400px] mx-auto px-3 md:px-4 h-16 md:h-20 flex items-center justify-between gap-2 md:gap-4">
-          
+
           <div className="flex items-center gap-2">
-            <button onClick={() => setIsMobileMenuOpen(true)} className="md:hidden text-gray-700 hover:text-violet-600">
-              <Menu size={24} />
-            </button>
+            {!isAccountPage && (
+              <button onClick={() => setIsMobileMenuOpen(true)} className="md:hidden text-gray-700 hover:text-violet-600">
+                <Menu size={24} />
+              </button>
+            )}
+
             <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate('/store')}>
-               <div className="w-8 h-8 md:w-10 md:h-10 bg-black text-white flex items-center justify-center rounded font-bold text-lg md:text-xl">P</div>
-               <span className="font-bold text-lg md:text-2xl hidden sm:block text-gray-800 tracking-wider">PICKPICK</span>
+              <div className="w-8 h-8 md:w-10 md:h-10 bg-black text-white flex items-center justify-center rounded font-bold text-lg md:text-xl">P</div>
+              <span className="font-bold text-lg md:text-2xl hidden sm:block text-gray-800 tracking-wider">PICKPICK</span>
             </div>
           </div>
 
           <div className="flex-1 max-w-3xl hidden md:flex items-center">
             <div className="flex-1 flex items-center border-2 border-gray-200 rounded-l-full overflow-hidden bg-gray-50">
               <div className="pl-4 text-gray-400"><Search size={18} /></div>
-              <input 
-                type="text" 
-                placeholder="What are you looking for today?" 
+              <input
+                type="text"
+                placeholder="What are you looking for today?"
                 className="w-full px-3 py-2.5 outline-none text-sm bg-transparent"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -65,12 +68,12 @@ export default function StoreLayout() {
               <svg className="w-5 h-5 md:w-6 md:h-6 mb-0.5 md:mb-1" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path></svg>
               <span className="text-[10px] md:text-xs hidden sm:block">Home</span>
             </button>
-            
+
             <button onClick={() => isLoggedIn ? navigate('/store/account') : setIsLoginOpen(true)} className="flex flex-col items-center hover:text-violet-600 transition-colors">
               <User size={20} className="md:w-6 md:h-6 mb-0.5 md:mb-1" />
               <span className="text-[10px] md:text-xs hidden sm:block">{isLoggedIn ? 'Hi, User' : 'Account'}</span>
             </button>
-            
+
             <button onClick={() => isLoggedIn ? navigate('/store/cart') : setIsLoginOpen(true)} className="flex flex-col items-center hover:text-violet-600 transition-colors relative">
               <ShoppingCart size={20} className="md:w-6 md:h-6 mb-0.5 md:mb-1" />
               <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[8px] md:text-[10px] w-4 h-4 rounded-full flex items-center justify-center">{cart.length}</span>
@@ -85,17 +88,17 @@ export default function StoreLayout() {
         </div>
 
         <div className="md:hidden px-3 pb-3">
-            <div className="flex items-center border border-gray-200 rounded-full overflow-hidden bg-gray-50">
-              <div className="pl-3 text-gray-400"><Search size={16} /></div>
-              <input 
-                type="text" 
-                placeholder="Search..." 
-                className="w-full px-2 py-2 outline-none text-sm bg-transparent"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                onKeyDown={(e) => { if (e.key === 'Enter') handleSearch(); }}
-              />
-            </div>
+          <div className="flex items-center border border-gray-200 rounded-full overflow-hidden bg-gray-50">
+            <div className="pl-3 text-gray-400"><Search size={16} /></div>
+            <input
+              type="text"
+              placeholder="Search..."
+              className="w-full px-2 py-2 outline-none text-sm bg-transparent"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              onKeyDown={(e) => { if (e.key === 'Enter') handleSearch(); }}
+            />
+          </div>
         </div>
       </header>
 
@@ -109,7 +112,7 @@ export default function StoreLayout() {
       )}
 
       <div className="max-w-[1400px] mx-auto flex gap-6 px-3 md:px-4 py-4 md:py-6">
-        
+
         {/* القائمة الجانبية للمتجر (مخفية بصفحات الحساب) */}
         {!isAccountPage && (
           <aside className="w-64 flex-shrink-0 hidden md:block">
@@ -165,7 +168,7 @@ export default function StoreLayout() {
             <div className="flex-1 p-6 md:p-12">
               <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-2">Hello</h2>
               <p className="text-xs md:text-sm text-gray-500 mb-6">Please enter your email address/phone number/nickname to continue</p>
-              
+
               <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); setIsLoggedIn(true); setIsLoginOpen(false); }}>
                 <div>
                   <input type="text" placeholder="Please enter your email address/mobile number/nickname" className="w-full border border-gray-300 rounded-lg px-4 py-2.5 md:py-3 text-sm outline-none focus:border-violet-500" />
