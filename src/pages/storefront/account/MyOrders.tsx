@@ -17,12 +17,12 @@ export default function MyOrders() {
       <h1 className="text-xl md:text-2xl font-bold text-gray-800 mb-4 md:mb-6">My Orders</h1>
 
       {/* التبويبات (تنسحب عالموبايل) */}
-      <div className="flex w-full border-b border-gray-200 mb-6 text-xs md:text-sm overflow-x-auto whitespace-nowrap hide-scrollbar">
+      <div className="flex w-full gap-1 border-b border-gray-200 mb-6 text-xs md:text-sm overflow-x-auto whitespace-nowrap hide-scrollbar">
         {tabs.map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={"relative flex-1 min-w-[110px] md:min-w-0 px-2 py-3 text-center transition-colors " + (activeTab === tab ? 'text-violet-600 font-semibold' : 'text-gray-500 hover:text-gray-800')}
+            className={"relative flex-1 min-w-[130px] md:min-w-0 px-3 py-3 text-center transition-colors " + (activeTab === tab ? 'text-violet-600 font-semibold' : 'text-gray-500 hover:text-gray-800')}
           >
             {tab}
             {activeTab === tab && (
