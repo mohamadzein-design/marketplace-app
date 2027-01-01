@@ -13,16 +13,16 @@ export default function MyOrders() {
   ];
 
   return (
-    <div className="bg-white rounded-xl shadow-sm p-6">
-      <h1 className="text-2xl font-bold text-gray-800 mb-6">My Orders</h1>
+    <div className="bg-white rounded-xl shadow-sm p-4 md:p-6">
+      <h1 className="text-xl md:text-2xl font-bold text-gray-800 mb-4 md:mb-6">My Orders</h1>
 
-      {/* التبويبات */}
-      <div className="flex w-full border-b border-gray-200 mb-6 text-sm">
+      {/* التبويبات (تنسحب عالموبايل) */}
+      <div className="flex w-full border-b border-gray-200 mb-6 text-xs md:text-sm overflow-x-auto whitespace-nowrap hide-scrollbar">
         {tabs.map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={"relative flex-1 px-2 py-3 text-center transition-colors whitespace-nowrap " + (activeTab === tab ? 'text-violet-600 font-semibold' : 'text-gray-500 hover:text-gray-800')}
+            className={"relative flex-1 min-w-[110px] md:min-w-0 px-2 py-3 text-center transition-colors " + (activeTab === tab ? 'text-violet-600 font-semibold' : 'text-gray-500 hover:text-gray-800')}
           >
             {tab}
             {activeTab === tab && (
@@ -37,11 +37,11 @@ export default function MyOrders() {
       </div>
 
       {/* المحتوى */}
-      <div className="flex flex-col items-center justify-center py-16 text-gray-500">
-        <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mb-4">
-          <span className="text-3xl">📦</span>
+      <div className="flex flex-col items-center justify-center py-12 md:py-16 text-gray-500">
+        <div className="w-16 h-16 md:w-20 md:h-20 bg-gray-100 rounded-full flex items-center justify-center mb-4">
+          <span className="text-2xl md:text-3xl">📦</span>
         </div>
-        <p className="text-sm">No data yet</p>
+        <p className="text-xs md:text-sm">No data yet</p>
       </div>
     </div>
   );
