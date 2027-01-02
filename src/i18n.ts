@@ -3,7 +3,7 @@ import { initReactI18next } from 'react-i18next';
 
 const resources = {
   en: {
-    languageSelectTitle: "PICKPICK is available in the following countries",
+    languageSelectTitle: "PURPLE is available in the following countries",
     translation: {
       welcome: "Welcome Back", email: "Email", password: "Password", signIn: "Sign In",
       dashboard: "Dashboard", orders: "Order Management", autoOrders: "Auto Orders", searchMenu: "Search menu...",
@@ -25,8 +25,8 @@ const resources = {
       stat1Title: "10+", stat1Desc: "Market Championship",
       stat2Title: "2", stat2Desc: "Market Shopping App",
       stat3Title: "76", stat3Desc: "100 Million Total Order Volume...",
-      stat4Title: "3", stat4Desc: "Big Weapon PICKPICK Marketing Matrix",
-      bannerTitle: "Join now and share growth with PICKPICK!",
+      stat4Title: "3", stat4Desc: "Big Weapon PURPLE Marketing Matrix",
+      bannerTitle: "Join now and share growth with PURPLE!",
       feature1Title: "Delegated Incubation Manager",
       feature1Desc: "Equipped With A Professional Incubation Manager, Who Can Answer The Questions Of Novices In Detail, Customize The Growth Path, And Serve You Intimately",
       feature2Title: "Activity Exposure Resources",

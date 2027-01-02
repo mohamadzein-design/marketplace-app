@@ -27,9 +27,9 @@ export default function Splash() {
 
   const sellerStories = [
     { id: 1, logo: 'CAMEL CROWN', category: 'Lifestyle - Outdoor Sports', year: 'Move In In 2022', desc: 'Camel Crown is a camping equipment brand owned by Camel, and Southeast Asia is an important strategic market for the brand to go overseas.' },
-    { id: 2, logo: 'SC', category: 'Fashion - Ladies Bag', year: 'Settled In 2020', desc: 'After graduating, the 24-year-old Huang Tianxiang settled in PICKPICK and became a top seller in the luggage category.' },
-    { id: 3, logo: 'FOCALLURE', category: 'FMCG - Beauty And Health Care', year: 'Settled In 2017', desc: 'Focallure settled in PICKPICK in 2017. The 11.11 and 12.12 sales have continued to rank second in the sales volume.' },
-    { id: 4, logo: 'MI', category: 'Electronics - Mobile Phone', year: 'Settled In 2018', desc: 'Xiaomi will exclusively launch a number of new phones on PICKPICK in 2021, becoming the number one mobile phone brand.' }
+    { id: 2, logo: 'SC', category: 'Fashion - Ladies Bag', year: 'Settled In 2020', desc: 'After graduating, the 24-year-old Huang Tianxiang settled in PURPLE and became a top seller in the luggage category.' },
+    { id: 3, logo: 'FOCALLURE', category: 'FMCG - Beauty And Health Care', year: 'Settled In 2017', desc: 'Focallure settled in PURPLE in 2017. The 11.11 and 12.12 sales have continued to rank second in the sales volume.' },
+    { id: 4, logo: 'MI', category: 'Electronics - Mobile Phone', year: 'Settled In 2018', desc: 'Xiaomi will exclusively launch a number of new phones on PURPLE in 2021, becoming the number one mobile phone brand.' }
   ];
 
   const nextStory = () => setStoryIndex((prev) => (prev + 1 >= sellerStories.length - 1 ? 0 : prev + 1));

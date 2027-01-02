@@ -41,8 +41,12 @@ export default function StoreLayout() {
             )}
 
             <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate('/store')}>
-              <div className="w-8 h-8 md:w-10 md:h-10 bg-black text-white flex items-center justify-center rounded font-bold text-lg md:text-xl">P</div>
-              <span className="font-bold text-lg md:text-2xl hidden sm:block text-gray-800 tracking-wider">PICKPICK</span>
+              <img
+                src="/favicon.png"
+                alt="PURPLE"
+                className="w-8 h-8 rounded object-cover"
+              />
+              <span className="font-bold text-lg md:text-2xl hidden sm:block text-violet-600 tracking-wider">PURPLE</span>
             </div>
           </div>
 
@@ -106,7 +110,7 @@ export default function StoreLayout() {
       {!isAccountPage && (
         <div className="bg-violet-50 text-violet-700 text-[10px] md:text-xs py-1.5 md:py-2 overflow-hidden flex whitespace-nowrap border-b border-violet-200">
           <div className="animate-marquee inline-block">
-            One-stop management Store, inventory, orders, promotions, creator partnerships and customer service are all completed in the PICKPICK store. &nbsp;&nbsp;&nbsp;
+            One-stop management Store, inventory, orders, promotions, creator partnerships and customer service are all completed in the PURPLE store. &nbsp;&nbsp;&nbsp;
           </div>
         </div>
       )}
@@ -188,13 +192,13 @@ export default function StoreLayout() {
               </div>
 
               <p className="text-[10px] md:text-[11px] text-gray-400 mt-6 md:mt-8 leading-relaxed">
-                By continuing you agree toterms of use, Personal Information Privacy Policy andAccount cancellation/deletion guideofPICKPICK
+                By continuing you agree toterms of use, Personal Information Privacy Policy andAccount cancellation/deletion guideofPURPLE
               </p>
             </div>
 
             <div className="hidden md:flex flex-1 bg-violet-50 items-center justify-center p-8 flex-col relative">
               <img src="https://img.freepik.com/free-vector/chatbot-concept-illustration_114360-5470.jpg?w=740" alt="Robot" className="w-40 md:w-48 mb-6 mix-blend-multiply" />
-              <h3 className="text-violet-700 font-bold text-lg">Shopping at PICKPICK</h3>
+              <h3 className="text-violet-700 font-bold text-lg">Shopping at PURPLE</h3>
               <p className="text-violet-600 text-sm">Daily Super Deals</p>
             </div>
           </div>

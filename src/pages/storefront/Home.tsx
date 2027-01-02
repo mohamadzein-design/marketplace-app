@@ -42,7 +42,7 @@ export default function Home() {
     { name: 'Women Clothing', icon: '👗' },
     { name: 'Girls', icon: '👧' },
     { name: 'Boys', icon: '👦' },
-    { name: 'Global Purchase', icon: '🌍' }
+    { name: 'Global chase', icon: '🌍' }
   ];
 
   const filteredProducts = products.filter(product => {

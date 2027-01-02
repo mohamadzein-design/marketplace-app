@@ -42,7 +42,7 @@ export default function LanguageSelect() {
 
       {/* العنوان */}
       <h1 className="text-3xl md:text-4xl font-serif mb-12 text-center text-gray-900">
-        {t('PICKPICK is available in the following countries:')}
+        {t('PURPLE is available in the following countries:')}
       </h1>
 
       {/* الأعلام */}
@@ -76,7 +76,7 @@ export default function LanguageSelect() {
           <img src="https://img.freepik.com/free-vector/delivery-service-concept-illustration_114360-1283.jpg?w=740" alt="Logistics 3D" className="h-full object-contain mix-blend-multiply" />
       </div>
       <h3 className="text-xl font-serif text-[#a11c25] mb-3">Efficient logistics</h3>
-      <p className="text-sm text-gray-600 leading-relaxed">Lay an efficient logistics network to solve cross-border logistics problems.<br/><br/>PICKPICK Logistics Service SLS & Localized Fulfillment.</p>
+      <p className="text-sm text-gray-600 leading-relaxed">Lay an efficient logistics network to solve cross-border logistics problems.<br/><br/>PURPLE Logistics Service SLS & Localized Fulfillment.</p>
   </div>
 
   {/* 2. Safe and fast payment */}
@@ -85,7 +85,7 @@ export default function LanguageSelect() {
           <img src="https://img.freepik.com/free-vector/safe-payments-concept-illustration_114360-1520.jpg?w=740" alt="Payment 3D" className="h-full object-contain mix-blend-multiply" />
       </div>
       <h3 className="text-xl font-serif text-[#a11c25] mb-3">Safe and fast payment</h3>
-      <p className="text-sm text-gray-600 leading-relaxed">Sellers can withdraw funds through PICKPICK official wallet, or third-party payment service providers LianLian, Payoneer, PingPong.<br/><br/>The transaction is safe and fast, and the platform payment cycle is once a week.</p>
+      <p className="text-sm text-gray-600 leading-relaxed">Sellers can withdraw funds through PURPLE official wallet, or third-party payment service providers LianLian, Payoneer, PingPong.<br/><br/>The transaction is safe and fast, and the platform payment cycle is once a week.</p>
   </div>
 
   {/* 3. Powerful management platform */}
